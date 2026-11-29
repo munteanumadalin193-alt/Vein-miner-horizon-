@@ -7,3 +7,4 @@ api = "0.2"
 side = "server"
 
 [native]
+horizon = "ba6344a"
