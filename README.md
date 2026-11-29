@@ -1,20 +1,15 @@
-# Vein Miner Horizon
+# Vein Miner — Horizon 26.3 scaffold
 
-A legacy JavaScript mod starter for Horizon / Inner Core on Minecraft Pocket Edition.
+This repository is being migrated from an old Inner Core JavaScript prototype to the Horizon Rust Edition 26.3 mod format.
 
-## Intended behaviour
-- Sneak while using a tool on a supported ore or log to mine a connected cluster.
-- Searches all 26 neighbouring positions around each matching block.
-- Limits each activation to 64 blocks.
-- Requests drops through `World.destroyBlock(..., true)`.
+## Current status
+This is a scaffold, **not a functional vein-miner yet**. The currently documented Horizon mod APIs do not establish a supported block-break hook that would allow this project to safely implement connected-block mining. No working mining behavior is claimed.
 
-## Files
-- `main.js` — vein-mining logic
-- `mod.info` — mod metadata
-- `build.config` — build metadata
+## Format
+Horizon mods use `.hmod` packages containing `horizon-mod.toml` and assets/data, or code modules using the Rust/WebAssembly mod SDK where supported.
 
-## Compatibility warning
-Horizon and Inner Core APIs differ between versions. The callback signature, metadata format, block IDs, and drop behaviour have not been verified against your exact build. This starter does not yet include tool validation or durability protection. Test in a copied world first.
+## Next development step
+When a supported block-break/world access hook is available in the SDK, implement and test the mining behavior against that API. Avoid installing this scaffold as if it were a finished mod.
 
-## Legacy block IDs currently included
-Coal 16, iron 15, gold 14, diamond 56, emerald 129, lapis 21, redstone 73/74, quartz 153, logs 17/162.
+## Legacy files
+`main.js`, `mod.info`, and `build.config` are from the earlier Inner Core-style prototype and are not the Horizon Rust Edition mod format.
