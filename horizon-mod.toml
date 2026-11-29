@@ -1,5 +1,9 @@
-[mod]
 id = "vein_miner"
 name = "Vein Miner"
 version = "0.1.0"
-description = "Experimental Horizon mod scaffold for a future vein-mining feature."
+description = "Experimental Vein Miner native-mod scaffold for Horizon 26.3."
+authors = ["munteanumadalin193-alt"]
+api = "0.2"
+side = "server"
+
+[native]
