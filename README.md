@@ -1,15 +1,16 @@
-# Vein Miner — Horizon 26.3 scaffold
+# Vein Miner — Horizon native-mod scaffold
 
-This repository is being migrated from an old Inner Core JavaScript prototype to the Horizon Rust Edition 26.3 mod format.
+This repository now has the basic Rust code-mod layout for Horizon 26.3.
 
-## Current status
-This is a scaffold, **not a functional vein-miner yet**. The currently documented Horizon mod APIs do not establish a supported block-break hook that would allow this project to safely implement connected-block mining. No working mining behavior is claimed.
+## Status
+**Not functional as a vein miner yet.** It registers a block-break hook but deliberately does not break additional blocks. Horizon's API currently lacks a stable helper for breaking extra blocks as the same player while preserving tool wear, drops, checks and stats (see issue #12195/#12259).
 
-## Format
-Horizon mods use `.hmod` packages containing `horizon-mod.toml` and assets/data, or code modules using the Rust/WebAssembly mod SDK where supported.
+## Layout
+- `horizon-mod.toml` — mod manifest
+- `Cargo.toml` — Rust crate
+- `src/lib.rs` — hook scaffold
 
-## Next development step
-When a supported block-break/world access hook is available in the SDK, implement and test the mining behavior against that API. Avoid installing this scaffold as if it were a finished mod.
+## Build
+This requires a Horizon checkout/launcher environment that supplies the pinned `.horizon/sdk` and its mod build tooling. This repository alone is not a ready-to-import `.hmod` or `.hnmod` binary.
 
-## Legacy files
-`main.js`, `mod.info`, and `build.config` are from the earlier Inner Core-style prototype and are not the Horizon Rust Edition mod format.
+The next implementation step is to use a supported player block-break helper, then add bounded connected-block traversal, sneak gating, ore/log filtering and durability handling.
