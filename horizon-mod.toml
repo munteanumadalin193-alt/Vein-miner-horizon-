@@ -1,0 +1,5 @@
+[mod]
+id = "vein_miner"
+name = "Vein Miner"
+version = "0.1.0"
+description = "Experimental Horizon mod scaffold for a future vein-mining feature."
